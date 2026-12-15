@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive demos from the UWI AIIC Hackathon in Trinidad and Tobago.">
+  <title>UWI AIIC Hackathon Demos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #182d28;
+      background: #f6f7ef;
+      line-height: 1.55;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .shell {
+      width: min(68rem, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    header {
+      padding-block: clamp(2.6rem, 8vw, 5rem);
+      background: #123c31;
+      color: #f8fbf4;
+      border-bottom: 0.3rem solid #d8e68e;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 6vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      max-width: 46ch;
+      margin: 1rem 0 0;
+      color: #dcecdf;
+      font-size: 1.1rem;
+    }
+
+    .demos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+      gap: 1rem;
+      margin: 0;
+      padding: clamp(1.8rem, 5vw, 3rem) 0;
+      list-style: none;
+    }
+
+    .demos a {
+      display: block;
+      box-sizing: border-box;
+      min-height: 100%;
+      padding: 1.25rem;
+      border: 1px solid #ccd8ca;
+      border-radius: 0.8rem;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .demos a:hover {
+      border-color: #286d52;
+      background: #f3faef;
+    }
+
+    .demos a:focus-visible, footer a:focus-visible {
+      outline: 3px solid #286d52;
+      outline-offset: 3px;
+    }
+
+    .track {
+      margin: 0 0 0.45rem;
+      color: #28634c;
+      font-size: 0.875rem;
+      font-weight: 650;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      text-decoration: underline;
+      text-decoration-color: #85ad92;
+      text-underline-offset: 0.2em;
+    }
+
+    .description {
+      margin: 0.65rem 0 0;
+      color: #42584e;
+    }
+
+    footer {
+      border-top: 1px solid #ccd8ca;
+      padding-block: 1.2rem 2rem;
+    }
+
+    footer a {
+      color: #245a45;
+      text-underline-offset: 0.2em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <h1>UWI AIIC Hackathon</h1>
+      <p class="intro">Explore interactive demos for agriculture, coastal resilience, and accessibility in Trinidad and Tobago.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <ul class="demos" role="list">
+      <li>
+        <a href="./backyard-grow-plan/">
+          <p class="track">Grow TT</p>
+          <h2>Backyard Grow Plan</h2>
+          <p class="description">Sketch a backyard plot in 3D and choose a spot for a climbing bodi trellis.</p>
+        </a>
+      </li>
+      <li>
+        <a href="./farm-flood-report/">
+          <p class="track">Grow TT</p>
+          <h2>Farm Flood Report</h2>
+          <p class="description">Review a sample crop-loss case and prepare a printable packet for the county office.</p>
+        </a>
+      </li>
+      <li>
+        <a href="./will-my-tank-last/">
+          <p class="track">Grow TT</p>
+          <h2>Will My Tank Last?</h2>
+          <p class="description">Run a seven-day irrigation forecast and compare when a tank runs short in wet and dry conditions.</p>
+        </a>
+      </li>
+      <li>
+        <a href="./leatherback-watch/">
+          <p class="track">Resilience TT</p>
+          <h2>The River Turns</h2>
+          <p class="description">Lead a Grande Rivière leatherback patrol as the river rises and a tour group arrives.</p>
+        </a>
+      </li>
+      <li>
+        <a href="./previews/school-to-clinic.html">
+          <p class="track">Include TT · Preview</p>
+          <h2>School-to-clinic referral</h2>
+          <p class="description">Follow a fictional referral from school approval through the child’s first clinic visit.</p>
+        </a>
+      </li>
+      <li>
+        <a href="./previews/assistive-equipment.html">
+          <p class="track">Include TT · Preview</p>
+          <h2>Assistive equipment</h2>
+          <p class="description">Search a sample catalogue and arrange a simulated trial for a child’s computer task.</p>
+        </a>
+      </li>
+    </ul>
+  </main>
+  <footer>
+    <div class="shell"><a href="https://github.com/irwinwilliams/uwi-aiic-hackathon">Source and local setup on GitHub</a></div>
+  </footer>
+</body>
+</html>

@@ -2,9 +2,11 @@
 
 Five prototypes and two interactive previews from the Grow TT, Include TT, and Resilience TT hackathon tracks.
 
+[Open the six static demos on GitHub Pages](https://irwinwilliams.github.io/uwi-aiic-hackathon/).
+
 ## Get started
 
-Use Git, Python 3.10 or later, and a current browser. Clone the private repository using a GitHub account with access.
+Use Git, Python 3.10 or later, and a current browser.
 
 ```sh
 git clone https://github.com/irwinwilliams/uwi-aiic-hackathon.git
@@ -15,7 +17,7 @@ Run the commands below from the repository root. Python serves the static files 
 
 ## Browser prototypes
 
-The hosted demos require ChatGPT sign-in and access to the Site. To run a prototype locally, serve its `public/` directory. For example, run Backyard Grow Plan with this command and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+The original Sites demos in the table require ChatGPT sign-in and access to the Site. To run a prototype locally, serve its `public/` directory. For example, run Backyard Grow Plan with this command and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory backyard-grow-plan/public
@@ -23,7 +25,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory backyard-grow-plan/publ
 
 Replace `backyard-grow-plan/public` with the directory in the table to run another prototype. Press `Ctrl+C` to stop the server before switching, or use a different port to run several at once.
 
-| Hosted demo | Directory to serve | What to try |
+| Original Sites demo | Directory to serve | What to try |
 | --- | --- | --- |
 | [**Backyard Grow Plan**](https://backyard-grow-plan-tt.igovtt-softw-6277.chatgpt.site) · Grow TT | `backyard-grow-plan/public` | Change the sample plot measurements, rotate the 3D view, and choose a trellis edge for climbing bodi. **Measure with two photos** estimates the plot and slope from marked photos and a measured reference board. |
 | [**Farm Flood Report**](https://county-caroni-farm-flood-report.igovtt-softw-6277.chatgpt.site) · Grow TT | `farm-flood-report/public` | Choose **Try the Caroni example**, review the sample crop losses and evidence, then open **Preview packet** to prepare a printable draft for county office review. [Prototype details](farm-flood-report/README.md) |
