@@ -1,0 +1,214 @@
+<section id="school-to-clinic" class="viz-dotted-background" aria-label="School-to-clinic referral demonstration">
+  <style>
+    #school-to-clinic {
+      --surface: light-dark(#fdfdf9, #152321);
+      --ink: light-dark(#142621, #ebf4ee);
+      --secondary-ink: light-dark(#435750, #adc5bb);
+      --line: light-dark(#c9d8ce, #48655a);
+      --action: light-dark(#195740, #9cdebf);
+      --on-action: light-dark(#fff, #102d21);
+      --wash: light-dark(#eaf4ed, #203830);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+      padding: clamp(.5rem, 2vw, 1.25rem);
+    }
+    #school-to-clinic * { box-sizing: border-box; }
+    #school-to-clinic [hidden] { display: none !important; }
+    #school-to-clinic .referral {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      display: grid;
+      gap: 1.1rem;
+    }
+    #school-to-clinic h2, #school-to-clinic h3, #school-to-clinic p,
+    #school-to-clinic blockquote, #school-to-clinic dl { margin: 0; }
+    #school-to-clinic h2 { font-size: 1.35rem; line-height: 1.2; }
+    #school-to-clinic h3 { font-size: 1.05rem; }
+    #school-to-clinic .muted { color: var(--secondary-ink); font-size: .9rem; }
+    #school-to-clinic header, #school-to-clinic .fields {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .7rem;
+    }
+    #school-to-clinic label { display: grid; gap: .2rem; }
+    #school-to-clinic select, #school-to-clinic button {
+      font: inherit;
+      min-height: 2.75rem;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      padding: .45rem .7rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    #school-to-clinic button {
+      color: var(--on-action);
+      background: var(--action);
+      border-color: var(--action);
+      text-align: left;
+    }
+    #school-to-clinic .views {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 1rem;
+    }
+    #school-to-clinic .view { display: grid; align-content: start; gap: .75rem; min-width: 0; }
+    #school-to-clinic .review, #school-to-clinic .next-step {
+      background: var(--wash);
+      border-radius: .6rem;
+      padding: .75rem;
+      display: grid;
+      gap: .45rem;
+    }
+    #school-to-clinic ol { margin: 0; padding-inline-start: 1.4rem; }
+    #school-to-clinic li { padding-block: .15rem; }
+    #school-to-clinic li[aria-current="step"] { color: var(--action); font-weight: 650; }
+    #school-to-clinic .case { overflow-wrap: anywhere; }
+    #school-to-clinic dt { font-weight: 600; }
+    #school-to-clinic dd { margin: 0; }
+  </style>
+
+  <div class="referral">
+    <header>
+      <div>
+        <h2>School-to-clinic referral</h2>
+        <p class="muted case">Fictional case TT‑104 · Occupational therapy intake</p>
+      </div>
+      <label for="referral-scenario">
+        <span class="muted">Scenario</span>
+        <select id="referral-scenario">
+          <option value="routine">Routine handoff</option>
+          <option value="delayed">Receipt goes missing</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="views">
+      <section class="view" aria-labelledby="referral-staff-title">
+        <h3 id="referral-staff-title">Staff workspace</h3>
+        <div class="review" data-review>
+          <p class="muted">School note</p>
+          <blockquote>“We’re looking for ways to help this child type in class. The family can take a call after 3 p.m.”</blockquote>
+          <label for="referral-contact">
+            <span class="muted">Contact preference · Sample AI draft</span>
+            <select id="referral-contact">
+              <option value="Call any time">Call any time</option>
+              <option value="Call after 3 p.m.">Call after 3 p.m.</option>
+            </select>
+          </label>
+        </div>
+        <p data-staff-update hidden></p>
+        <div><button type="button" data-advance>Approve and send</button></div>
+      </section>
+
+      <section class="view" aria-labelledby="referral-family-title">
+        <h3 id="referral-family-title">Parent view</h3>
+        <div class="next-step" aria-live="polite" aria-atomic="true">
+          <p><strong data-status>School reviewing referral</strong></p>
+          <dl>
+            <div><dt>Who acts next</dt><dd data-owner>School referral coordinator</dd></div>
+            <div><dt>What happens next</dt><dd data-next>The school checks the referral details before sending.</dd></div>
+          </dl>
+        </div>
+        <ol aria-label="Referral milestones">
+          <li>Sent by school <span class="muted"></span></li>
+          <li>Received by clinic <span class="muted"></span></li>
+          <li>Appointment booked <span class="muted"></span></li>
+          <li>Visit completed <span class="muted"></span></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById("school-to-clinic");
+    const scenario = root.querySelector("#referral-scenario");
+    const contact = root.querySelector("#referral-contact");
+    const review = root.querySelector("[data-review]");
+    const staffUpdate = root.querySelector("[data-staff-update]");
+    const advance = root.querySelector("[data-advance]");
+    const status = root.querySelector("[data-status]");
+    const owner = root.querySelector("[data-owner]");
+    const next = root.querySelector("[data-next]");
+    const milestones = [...root.querySelectorAll("ol li")];
+
+    const steps = {
+      draft: {
+        status: "School reviewing referral", owner: "School referral coordinator",
+        next: "The school checks the referral details before sending.", count: 0,
+        button: "Approve and send",
+      },
+      sent: {
+        status: "Sent · waiting for clinic", owner: "Clinic intake desk",
+        next: "The clinic will confirm when it receives the referral.", count: 1,
+        staff: "Clinic intake has one referral to acknowledge.", button: "Acknowledge receipt",
+        nextStage: "received",
+      },
+      delayed: {
+        status: "Receipt overdue", owner: "School referral coordinator",
+        next: "The school will follow up with the clinic. You can use TT‑104 when asking the school for an update.",
+        count: 1, staff: "The clinic hasn’t acknowledged receipt. Retry using the same case number.",
+        button: "Retry same referral", nextStage: "sent",
+      },
+      received: {
+        status: "Clinic received referral", owner: "Clinic booking desk",
+        next: "The clinic will contact you to arrange a visit.", count: 2,
+        staff: "The booking desk has agreed a time with the family in this scenario.",
+        button: "Record agreed appointment", nextStage: "booked",
+      },
+      booked: {
+        status: "Appointment booked", owner: "Family and clinic",
+        next: "Visit the clinic on Thursday at 10 a.m. in this scenario.", count: 3,
+        staff: "The clinic can record attendance after the visit.",
+        button: "Record completed visit", nextStage: "complete",
+      },
+      complete: {
+        status: "Visit completed", owner: "Clinic care team",
+        next: "The clinic has recorded that the first visit took place.", count: 4,
+        staff: "The clinic recorded a completed visit for TT‑104.",
+      },
+    };
+    let stage = "draft";
+
+    function render() {
+      const step = steps[stage];
+      review.hidden = stage !== "draft";
+      staffUpdate.hidden = stage === "draft";
+      staffUpdate.textContent = step.staff ? step.staff + " Contact preference: " + contact.value : "";
+      advance.hidden = !step.button;
+      advance.textContent = step.button || "";
+      status.textContent = step.status;
+      owner.textContent = step.owner;
+      next.textContent = step.next;
+      milestones.forEach((milestone, index) => {
+        const isCurrent = index === step.count - 1;
+        if (isCurrent) {
+          milestone.setAttribute("aria-current", "step");
+        } else {
+          milestone.removeAttribute("aria-current");
+        }
+        milestone.querySelector("span").textContent = index < step.count ? "· Done" : "· Pending";
+      });
+    }
+
+    advance.addEventListener("click", () => {
+      stage = stage === "draft"
+        ? (scenario.value === "delayed" ? "delayed" : "sent")
+        : steps[stage].nextStage;
+      render();
+      if (stage === "complete") scenario.focus();
+    });
+    scenario.addEventListener("change", () => {
+      stage = "draft";
+      contact.selectedIndex = 0;
+      render();
+    });
+    render();
+  })();
+</script>

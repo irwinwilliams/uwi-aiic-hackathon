@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-TT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f2">
+  <meta name="description" content="Estimate the dimensions and slope of a backyard patch from two photos, then explore a planting layout in 3D.">
+  <title>Backyard Grow Plan</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell masthead">
+      <span class="project"><span class="project-mark" aria-hidden="true"></span> Grow TT</span>
+      <span class="masthead-note">Trinidad &amp; Tobago</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Backyard Grow Plan</h1>
+      <p>Measure a patch of your yard, see its terrain in 3D, and find a spot to grow.</p>
+    </div>
+    <details class="panel photos" id="photo-measurement">
+      <summary>Measure with two photos</summary>
+      <div class="photo-body">
+        <ol class="photo-instructions">
+          <li><strong>Set a scale.</strong> Level a large rectangular board near the plot. Label its near left, near right, far right and far left corners 1–4 in that order. Keep it in place.</li>
+          <li><strong>Take two photos.</strong> Step well sideways between shots. Keep the whole board and all four plot corners visible in both. Use the same 1× lens and orientation without cropping.</li>
+          <li><strong>Mark the same points in both shots.</strong> Tap board corners 1–4, then plot back left, back right, front right and front left. Use visible ground markers if needed.</li>
+        </ol>
+        <div class="dimensions board-dimensions">
+          <label for="board-width">Board width 1–2 <span>(m)</span><input id="board-width" type="number" inputmode="decimal" min="0.2" max="4" step="any" placeholder="e.g. 1.20"></label>
+          <label for="board-depth">Board depth 1–4 <span>(m)</span><input id="board-depth" type="number" inputmode="decimal" min="0.2" max="4" step="any" placeholder="e.g. 0.80"></label>
+        </div>
+        <div class="photo-pair" id="photo-pair"></div>
+        <div class="photo-submit">
+          <button type="button" class="primary" id="estimate">Estimate plot and slope</button>
+          <p id="photo-status" role="status">Photos stay on this device.</p>
+        </div>
+      </div>
+    </details>
+    <div class="workspace">
+      <section class="viewer panel" aria-labelledby="view-title">
+        <div class="viewer-heading">
+          <div><h2 id="view-title">Your yard in 3D</h2><p id="model-size">4 m × 3 m · 12 m²</p></div>
+          <div class="view-switch" role="group" aria-label="View angle">
+            <button type="button" id="orbit" aria-pressed="true">3D</button>
+            <button type="button" id="overhead" aria-pressed="false">Top</button>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="yard" aria-label="Backyard model. The dimensions and crop placement are described alongside the model." role="img">The yard dimensions and crop placement are available as text on this page.</canvas>
+          <div class="orbit-controls" role="group" aria-label="Rotate the 3D yard">
+            <button type="button" id="rotate-left" aria-label="Rotate yard left" title="Rotate left">↶</button>
+            <button type="button" id="rotate-right" aria-label="Rotate yard right" title="Rotate right">↷</button>
+          </div>
+        </div>
+        <div class="view-note"><span id="marker-key"><i aria-hidden="true"></i>Bodi placement</span><span id="view-help">Drag to rotate.</span></div>
+        <div class="terrain-result" id="terrain-result" hidden>
+          <h3 id="terrain-title">Terrain estimate</h3>
+          <p id="terrain-grade"></p>
+          <p id="terrain-option"></p>
+          <p class="terrain-limit">Planning estimate across four marked corners. Check a side and any slopes or dips on site.</p>
+        </div>
+      </section>
+      <section class="sketch panel" aria-labelledby="sketch-title">
+        <div class="sketch-heading"><h2 id="sketch-title">Measured sketch</h2><button class="text-button" id="reset" type="button">Reset sample</button></div>
+        <p id="sketch-help">This is a sample patch. Replace the two measurements with yours.</p>
+        <button type="button" class="text-button" id="use-sketch" hidden>Use rectangular sketch</button>
+        <form id="measurements" novalidate>
+          <div class="dimensions">
+            <label for="width">Width <span>(m)</span><input id="width" type="number" inputmode="decimal" min="1" max="20" step="any" value="4" aria-describedby="dimension-error"></label>
+            <label for="depth">Depth <span>(m)</span><input id="depth" type="number" inputmode="decimal" min="1" max="20" step="any" value="3" aria-describedby="dimension-error"></label>
+          </div>
+          <p id="dimension-error" class="error" role="status" hidden>Enter a width and depth from 1 to 20 metres.</p>
+          <label class="field" for="edge">Trellis location<select id="edge"><option value="back">Back edge</option><option value="right">Right edge</option><option value="front">Front edge</option><option value="left">Left edge</option></select></label>
+          <fieldset>
+            <legend>Conditions at that edge</legend>
+            <label for="sun">Direct sunlight<select id="sun"><option value="yes">Yes</option><option value="unknown">Unsure</option><option value="no">Mostly shaded</option></select></label>
+            <label for="drainage">Drains freely<select id="drainage"><option value="yes">Yes</option><option value="unknown">Unsure</option><option value="no">Water pools</option></select></label>
+          </fieldset>
+        </form>
+      </section>
+      <section class="placement panel" aria-labelledby="crop-title">
+        <div class="crop-name"><span class="crop-icon" aria-hidden="true">⌁</span><div><h2 id="crop-title">Climbing bodi</h2><p>Yardlong bean</p></div></div>
+        <div id="crop-result" aria-live="polite" aria-atomic="true">
+          <h3 id="crop-status">Place the trellis along the back edge</h3>
+          <p id="crop-reason">The selected edge gets direct sun and drains freely. Climbing bodi needs a support to grow up.</p>
+        </div>
+      </section>
+      <section class="lesson panel" aria-labelledby="lesson-title">
+        <h2 id="lesson-title">First lesson · Set up the support</h2>
+        <ol>
+          <li>Check that direct sun reaches the spot and water can drain away.</li>
+          <li>Set up a secure, freestanding trellis near the container before sowing.</li>
+          <li>As the stem grows, guide it toward the support.</li>
+        </ol>
+        <a href="https://agriculture.gov.tt/wp-content/uploads/2017/11/how-to-grow-bodi.pdf#page=2" target="_blank" rel="noopener noreferrer">Read the Ministry’s bodi guide</a>
+      </section>
+    </div>
+    <footer>Prototype · Your measurements are saved in this browser.</footer>
+    <noscript><p>Enable JavaScript to edit the sketch and view the 3D model.</p></noscript>
+  </main>
+</body>
+</html>

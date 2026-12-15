@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-TT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare an editable crop-loss report and evidence packet for County Caroni.">
+  <meta name="theme-color" content="#163c32">
+  <title>Farm Flood Report · County Caroni</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbol-library" aria-hidden="true">
+  <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-8m0 3C5 16 3 13 3 8c5 0 9 2 9 8Zm0-3c0-5 3-8 9-8 0 5-3 8-9 8ZM7 21h10"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 4.7-8 11-8 11S4 14.7 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10v1a6.5 6.5 0 0 0 13 0v-1M12 17.5V22m-3 0h6"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="rain" viewBox="0 0 24 24"><path d="M5.5 15.5A4.5 4.5 0 0 1 6 6.6a6 6 0 0 1 11.4 1.8h.6a3.5 3.5 0 0 1 0 7h-1M8.5 16.5l-1 2m5-3-2 4m6-2.5-1 2"/></symbol>
+  <symbol id="market" viewBox="0 0 24 24"><path d="M3 7h18l-1.5-4h-15L3 7Zm0 0v3a2 2 0 0 0 4 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2 2 0 0 0 4 0V7M5 12v9h14v-9m-9 9v-6h4v6"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM6 11h1"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+</svg>
+<div id="app-shell">
+  <header class="site-head">
+    <div class="top wrap">
+      <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#sprout"/></svg></span><span><strong>Farm Flood Report</strong><small>Grow TT · County Caroni</small></span></a>
+      <button class="button light small" id="open-preview"><svg><use href="#print"/></svg> <span>Print preview</span></button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><svg><use href="#pin"/></svg> Chase Village, Trinidad</p>
+        <h1 id="hero-title">Farm Flood<br>Report</h1>
+        <p>Turn a voice note or video into an editable crop-loss report for the County Caroni office.</p>
+        <div class="row hero-actions">
+          <button type="button" class="button lime" id="load-example">Try the Caroni example</button>
+          <button type="button" class="button on-dark" id="new-report">Start a new report</button>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/flooded-plot.webp" width="1200" height="800" alt="Illustrative flooded furrows between bodi vines and ochro plants">
+        <figcaption><span>Sample field imagery</span><span>Bodi &amp; ochro</span></figcaption>
+      </figure>
+    </section>
+
+    <nav class="section-nav" aria-label="Report sections">
+      <a href="#capture" aria-current="location"><svg><use href="#mic"/></svg> Capture</a>
+      <a href="#review"><svg><use href="#doc"/></svg> Review report <span class="count" id="nav-prompts" hidden></span></a>
+      <button type="button" id="nav-preview"><svg><use href="#print"/></svg> Print packet</button>
+      <span class="save-state" id="save-state"><svg><use href="#check"/></svg> <span id="save-message">Browser draft</span></span>
+    </nav>
+
+    <div class="workspace">
+      <div class="work-main">
+        <section id="capture" class="panel" aria-labelledby="capture-heading">
+          <div class="panel-heading">
+            <div><h2 id="capture-heading">Capture evidence</h2><p>Tell us when it flooded, which crops were affected, and how much you lost.</p></div>
+            <span id="case-mode" class="badge sample" hidden>Sample case</span>
+          </div>
+          <div class="capture-options">
+            <button type="button" id="record-audio" class="capture-option"><span class="icon-tile"><svg><use href="#mic"/></svg></span><span><strong>Record voice note</strong><small>Use your microphone</small></span></button>
+            <button type="button" id="record-video" class="capture-option"><span class="icon-tile"><svg><use href="#video"/></svg></span><span><strong>Record video</strong><small>Show the affected crops</small></span></button>
+            <button type="button" id="upload-recording" class="capture-option"><span class="icon-tile"><svg><use href="#upload"/></svg></span><span><strong>Upload a recording</strong><small>Choose audio or video</small></span></button>
+            <input type="file" id="media-file" accept="audio/*,video/*,.m4a,.mp4,.webm,.wav,.mp3,.mov,.ogg" hidden>
+          </div>
+          <div id="record-controls" class="record-controls" hidden>
+            <span class="recording-dot" aria-hidden="true"></span><strong id="record-time">0:00</strong>
+            <button class="button primary small" type="button" id="stop-recording">Stop recording</button>
+            <button class="button light small" type="button" id="cancel-recording">Cancel</button>
+          </div>
+          <video id="camera-preview" class="camera-preview" autoplay muted playsinline hidden></video>
+          <p id="media-status" class="status" role="status"></p>
+          <div id="sample-media" class="row sample-media" hidden>
+            <span class="minor">Sample recording</span>
+            <button class="button light small" id="sample-voice" type="button">Voice note</button>
+            <button class="button light small" id="sample-video" type="button">Video</button>
+          </div>
+          <div id="media-pane" class="media-pane" hidden>
+            <div class="row spread">
+              <strong id="media-name">Recording</strong>
+              <button class="button light small" id="download-media" type="button">Download recording</button>
+            </div>
+            <div id="media-player"></div>
+            <p class="minor" id="media-hint"></p>
+            <div class="row">
+              <button class="button light small" id="transcribe" type="button">Transcribe recording</button>
+              <button class="button light small" id="add-still" type="button" hidden>Add current video frame</button>
+            </div>
+          </div>
+
+          <div class="subhead row spread"><label for="transcript">Transcript</label><span id="transcript-source" class="minor"></span></div>
+          <textarea id="transcript" rows="4" placeholder="Transcribe your recording or type what happened here."></textarea>
+          <div class="row transcript-actions">
+            <button type="button" class="button primary small" id="draft">Draft crop report</button>
+            <span class="minor" id="draft-status" role="status"></span>
+          </div>
+          <div class="evidence-tools">
+            <div><strong>Packet images</strong><p class="minor">Add a photo or select a still from the video.</p></div>
+            <button type="button" class="button light small" id="upload-photo"><svg><use href="#plus"/></svg> Add photo</button>
+            <input type="file" id="photo-file" accept="image/*" multiple hidden>
+          </div>
+          <div id="images" class="images"></div>
+        </section>
+
+        <section id="review" class="panel" aria-labelledby="review-heading">
+          <div class="panel-heading">
+            <div><h2 id="review-heading">Review crop-loss report</h2><p>Confirm the details the county officer will see.</p></div>
+            <span class="badge attention" id="review-count" role="status"></span>
+          </div>
+          <div class="prompts" id="prompts" aria-label="Missing fields"></div>
+          <form id="report-form" novalidate>
+            <h3>Farm and flood</h3>
+            <div class="form-grid">
+              <label>Farm locality<input data-field="locality" id="locality" placeholder="Chase Village"></label>
+              <label>Plot, road or farm directions<input data-field="plot" id="plot" placeholder="Back plot B"></label>
+              <label>Land type<select data-field="land" id="land"><option value="">Choose land type</option><option>Private land</option><option>State land</option></select></label>
+              <label>Tenure<select data-field="tenure" id="tenure"><option value="">Choose tenure</option><option>Owned</option><option>Leased</option><option>Rented</option><option>Permission</option><option>Recognised occupier</option><option>Squatter</option><option>Unknown</option></select></label>
+              <label>Flood started<input data-field="start" id="start" type="date"></label>
+              <label>Water went down<input data-field="end" id="end" type="date"></label>
+              <label class="span-2">Field observations <span class="optional">Optional</span><textarea data-field="observation" id="observation" rows="2" placeholder="Standing water, blocked access, or other damage"></textarea></label>
+            </div>
+            <div class="subhead row spread"><h3>Crops affected</h3><button type="button" id="add-crop" class="button light small"><svg><use href="#plus"/></svg> Add crop</button></div>
+            <div id="crops"></div>
+            <h3>Claimant details</h3>
+            <div class="form-grid">
+              <label>Full name<input data-field="name" id="name" autocomplete="name"></label>
+              <label>Contact phone<input data-field="phone" id="phone" type="tel" autocomplete="tel"></label>
+              <label class="span-2">Home address<input data-field="address" id="address" autocomplete="street-address"></label>
+              <label>Farmer registration number<input data-field="farmerId" id="farmerId" autocomplete="off"></label>
+              <label>National ID or passport number<input data-field="nationalId" id="nationalId" autocomplete="off"></label>
+              <label>Email <span class="optional">Optional</span><input data-field="email" id="email" type="email" autocomplete="email"></label>
+            </div>
+            <div class="row review-actions">
+              <button type="button" id="review-preview" class="button primary"><svg><use href="#print"/></svg> Preview packet</button>
+              <button type="button" class="button light small" id="sample-answers" hidden>Use sample answers</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <aside class="work-side" aria-label="Farm context">
+        <section class="panel context" aria-labelledby="location-heading">
+          <div class="context-title"><span class="icon-tile"><svg><use href="#pin"/></svg></span><h2 id="location-heading">Farm location</h2></div>
+          <strong id="location-name">County Caroni</strong>
+          <p class="minor" id="location-summary">Confirm a point for the affected plot.</p>
+          <div id="location-pending" class="pending" hidden>
+            <p id="location-candidate"></p>
+            <div class="row"><button type="button" class="button primary small" id="confirm-location">Use this point</button><button type="button" class="button light small" id="discard-location">Discard</button></div>
+          </div>
+          <div class="row context-actions">
+            <button type="button" class="button light small" id="get-location"><svg><use href="#target"/></svg> Use my GPS</button>
+            <button type="button" class="text-button" id="manual-location">Enter coordinates</button>
+          </div>
+          <a id="map-link" class="map-link" target="_blank" rel="noopener" hidden>Open location on map</a>
+          <form id="coordinates" class="coordinates" hidden>
+            <div class="form-grid">
+              <label>Latitude<input required id="latitude" type="number" step="any" min="-90" max="90"></label>
+              <label>Longitude<input required id="longitude" type="number" step="any" min="-180" max="180"></label>
+            </div>
+            <button class="button primary small" type="submit">Save coordinates</button>
+          </form>
+          <p role="status" class="status" id="location-status"></p>
+        </section>
+
+        <section class="panel context" aria-labelledby="weather-heading">
+          <div class="context-title"><span class="icon-tile"><svg><use href="#rain"/></svg></span><h2 id="weather-heading">Recent weather</h2></div>
+          <div id="weather-data"></div>
+          <div class="row context-actions"><button type="button" class="button light small" id="get-weather">Fetch rainfall</button><a href="https://www.metoffice.gov.tt/metdemo/site/demo/warnings" target="_blank" rel="noopener">TTMS advisories</a></div>
+          <p class="minor">The rainfall lookup sends the confirmed coordinates and date range to Open-Meteo.</p>
+          <p class="status" id="weather-status" role="status"></p>
+        </section>
+
+        <section class="panel context" aria-labelledby="market-heading">
+          <div class="context-title"><span class="icon-tile"><svg><use href="#market"/></svg></span><h2 id="market-heading">Market prices</h2></div>
+          <div id="market-data"></div>
+          <div class="row context-actions"><button type="button" class="button light small" id="market-snapshot">Load 10 Dec quotes</button><button type="button" class="text-button" id="edit-market">Enter prices</button><a href="https://www.namdevco.com/market-information" target="_blank" rel="noopener">NAMDEVCO prices</a></div>
+          <form id="market-form" class="coordinates" hidden>
+            <div class="form-grid">
+              <label>Market<input id="market-name" required placeholder="Macoya wholesale"></label>
+              <label>Quote date<input id="market-date" type="date" required></label>
+              <label>Bodi · TT$<input id="bodi-price" type="number" min="0.01" step="0.01"></label>
+              <label>Bodi unit<input id="bodi-unit" placeholder="e.g. bundle"></label>
+              <label>Ochro · TT$<input id="ochro-price" type="number" min="0.01" step="0.01"></label>
+              <label>Ochro unit<input id="ochro-unit" placeholder="e.g. each"></label>
+              <label class="span-2">Source link (optional)<input id="market-source" type="url" placeholder="https://…"></label>
+            </div>
+            <button class="button primary small" type="submit">Save prices</button>
+            <p class="status" id="market-status" role="status"></p>
+          </form>
+          <p class="minor">Price references for the farmer. The county officer assesses the claim.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap site-foot">
+    <p>Grow TT · County Caroni prototype</p>
+    <a href="https://agriculture.gov.tt/wp-content/uploads/2020/10/Disaster-Assessment-Claim-form-Crops.pdf" target="_blank" rel="noopener">Official crop claim form</a>
+  </footer>
+</div>
+
+<dialog id="preview" aria-labelledby="preview-heading">
+  <div class="preview-toolbar">
+    <div><h2 id="preview-heading">Print preview</h2><p class="minor">Crop report and evidence appendix</p></div>
+    <div class="row"><button class="button primary small" id="print-packet-action" type="button"><svg><use href="#print"/></svg> Print / Save PDF</button><button id="close-preview" class="button light small" type="button" aria-label="Close print preview"><svg><use href="#close"/></svg></button></div>
+  </div>
+  <div id="preview-paper"></div>
+</dialog>
+<div id="print-paper" aria-hidden="true"></div>
+</body>
+</html>

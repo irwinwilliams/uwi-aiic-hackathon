@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-TT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071918">
+  <meta name="description" content="Lead a leatherback patrol in Grande Rivière through four decisions shaped by Trinidad's flood history.">
+  <title>The River Turns · Leatherback Watch</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#decision-panel">Skip to patrol decisions</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="identity"><span class="brand-mark" aria-hidden="true">⌁</span><span>LEATHERBACK <strong>WATCH</strong></span></div>
+      <div class="header-actions">
+        <button type="button" class="quiet-button" id="briefing">Field briefing</button>
+        <button type="button" class="quiet-button reset" id="restart">Restart shift</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="game-title">
+      <div>
+        <p class="eyebrow"><span class="rule"></span> GRANDE RIVIÈRE, TRINIDAD</p>
+        <h1 id="game-title">The River <em>Turns.</em></h1>
+        <p class="lede">Lead the beach patrol as the river rises and leatherbacks come ashore.</p>
+      </div>
+      <nav class="scenario-tabs" aria-label="Historical scenario">
+        <button type="button" data-scenario="2012" aria-pressed="true"><strong>July 2012</strong><span>Shifting river</span></button>
+        <button type="button" data-scenario="2022" aria-pressed="false"><strong>June 2022</strong><span>Flash flood</span></button>
+      </nav>
+    </section>
+    <div class="game-grid">
+      <section class="map-card" aria-label="Beach map">
+        <div class="map-viewport" id="map">
+          <canvas id="beach" aria-hidden="true"></canvas>
+          <div class="map-top">
+            <span class="map-chip"><i class="weather-dot"></i><span id="map-weather">Wet-season flood</span></span>
+            <span class="map-compass" aria-hidden="true"><b>N</b><i></i></span>
+          </div>
+          <div class="pin-layer" aria-hidden="true">
+            <span class="map-pin" id="pin-gate"><i></i>Village Gate</span>
+            <span class="map-pin" id="pin-path"><i></i><span id="path-label">River-End Path</span></span>
+            <span class="map-pin" id="pin-nest"><i></i>Nesting Stretch</span>
+          </div>
+          <span class="map-caption">Schematic coast · simulated conditions</span>
+        </div>
+        <div class="map-status" id="map-status" aria-label="Current beach conditions"></div>
+      </section>
+      <section id="decision-panel" class="decision-panel" aria-labelledby="turn-title"></section>
+    </div>
+    <footer class="game-footer">
+      <span>Based on Grande Rivière’s flood history</span>
+      <button type="button" class="quiet-button" id="sources">Historical sources</button>
+    </footer>
+    <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <dialog id="field-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title">Field briefing</h2>
+      <form method="dialog"><button type="submit" class="quiet-button">Close</button></form>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog-head"><h2 id="reset-title">Start a new shift?</h2></div>
+    <p>Your current decisions will be cleared.</p>
+    <form method="dialog" class="dialog-buttons"><button class="quiet-button" value="cancel">Keep playing</button><button class="primary" value="confirm">Start new shift</button></form>
+  </dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-TT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate a tomato bed from a photo and see how long your irrigation water will last.">
+  <meta name="theme-color" content="#213e31">
+  <title>Will My Tank Last? · Grow TT</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span>Grow TT</a>
+      <nav aria-label="Page sections"><a href="#bed">Bed</a><a href="#forecast">Tank forecast</a><a href="#report">WASA preview</a></nav>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <div class="intro">
+      <h1>Will My Tank Last?</h1>
+      <p>Photograph your tomato bed and see whether you have enough water for the week.</p>
+    </div>
+
+    <section id="bed" class="bed-grid" aria-label="Photograph and confirm the bed">
+      <article class="card photo-card">
+        <div class="card-heading"><h2>Bed photo</h2><span id="photo-badge" class="badge">Sample photo</span></div>
+        <div class="photo-frame">
+          <canvas id="bed-photo" width="1000" height="750" aria-label="Bed photo with the planted area and scale marker outlined"></canvas>
+        </div>
+        <div class="photo-actions">
+          <label class="button secondary upload">Choose a photo<input id="photo-input" type="file" accept="image/*"></label>
+          <button id="sample" class="text-button" type="button" hidden>Use sample photo</button>
+          <button id="scan" class="text-button" type="button">Run photo AI</button>
+        </div>
+        <details>
+          <summary>How to take the photo</summary>
+          <p>Show all four bed corners and place a flat, measured rectangle on the soil. A bright pink square is easiest to detect. For other markers, you can tap the four corners yourself. Use JPG or PNG if your camera’s file won’t open.</p>
+        </details>
+        <p id="photo-status" class="caption" role="status"></p>
+      </article>
+
+      <article class="card review-card">
+        <div class="card-heading"><h2>Confirm the bed</h2><span class="badge badge-sand" id="review-badge">Needs review</span></div>
+        <p id="vision-note" class="caption" role="status">Example reading from the sample photo. Use Run photo AI to try the browser model.</p>
+        <form id="bed-form">
+          <div class="field-grid">
+            <label>Crop<select id="crop" required><option value="">Select</option><option value="tomato">Tomato</option><option value="other">Another crop</option></select></label>
+            <label>Growth stage<select id="stage" required><option value="">Select</option><option value="initial">Just transplanted</option><option value="development">Leafy or flowering</option><option value="mid">Fruiting / full canopy</option><option value="late">Late harvest</option></select></label>
+            <label>Planted area (m²)<input id="area" type="number" inputmode="decimal" required min="0.05" max="1000" step="any"></label>
+            <div class="field-note"><span id="area-source">Photo estimate</span><span>Exclude paths and unplanted ground.</span></div>
+          </div>
+          <details id="measure-panel">
+            <summary>Adjust the photo measurement</summary>
+            <div class="field-grid scale-fields">
+              <label>Marker width (cm)<input id="marker-width" type="number" inputmode="decimal" min="5" max="500" step="any" value="30"></label>
+              <label>Marker length (cm)<input id="marker-length" type="number" inputmode="decimal" min="5" max="500" step="any" value="30"></label>
+            </div>
+            <div class="measure-actions">
+              <button class="button secondary" type="button" data-mark="marker">Mark the reference</button>
+              <button class="button secondary" type="button" data-mark="bed">Mark the bed</button>
+              <button class="text-button" id="cancel-mark" type="button" hidden>Cancel marking</button>
+            </div>
+            <p class="caption">Tap the top-left, top-right, bottom-right and bottom-left corners in order. You can also type the area above.</p>
+          </details>
+          <p id="bed-error" class="error" role="status"></p>
+          <button class="button primary" type="submit">Confirm bed and view forecast</button>
+        </form>
+      </article>
+    </section>
+
+    <section id="forecast" class="section-block">
+      <div class="section-heading"><h2>Tank forecast</h2><p>Seven days of irrigation, with a dry comparison.</p></div>
+      <div class="forecast-grid">
+        <article class="card tank-card">
+          <div class="card-heading"><h3>Water and weather</h3></div>
+          <form id="tank-form">
+            <div class="field-grid">
+              <label>Water in tank (L)<input id="tank-start" type="number" inputmode="decimal" min="0" max="1000000" step="any" required value="145"></label>
+              <label>Tank capacity (L)<input id="capacity" type="number" inputmode="decimal" min="1" max="1000000" step="any" required value="500"></label>
+              <label>Keep in reserve (L)<input id="reserve" type="number" inputmode="decimal" min="0" max="1000000" step="any" required value="0"></label>
+              <label>Irrigation<select id="method"><option value="0.9">Drip · 90%</option><option value="0.75">Sprinkler · 75%</option><option value="0.65">Hand watering · 65%</option></select></label>
+              <label class="wide">Nearest locality<select id="locality"><option value="piarco">Piarco</option><option value="arima">Arima</option><option value="chaguanas">Chaguanas</option><option value="sangre-grande">Sangre Grande</option><option value="san-fernando">San Fernando</option><option value="scarborough">Scarborough</option><option value="crown-point">Crown Point</option></select></label>
+            </div>
+            <div class="weather-actions"><button id="live" class="text-button" type="button">Load live weather</button><button id="demo-weather" class="text-button" type="button" hidden>Use sample weather</button></div>
+            <p id="weather-status" class="caption" role="status">Sample weather for the next seven days.</p>
+            <details>
+              <summary>Refill, roof catchment and soil</summary>
+              <div class="field-grid scale-fields">
+                <label>Planned refill (L)<input id="refill" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="0" required></label>
+                <label>Refill day<select id="refill-day"><option value="1">Day 1</option><option value="2">Day 2</option><option value="3">Day 3</option><option value="4">Day 4</option><option value="5" selected>Day 5</option><option value="6">Day 6</option><option value="7">Day 7</option></select></label>
+                <label>Connected roof (m²)<input id="roof" type="number" inputmode="decimal" min="0" max="1000" step="any" value="0" required></label>
+                <label>Starting soil water (mm)<input id="soil" type="number" inputmode="decimal" min="0" max="15" step="any" value="0" required></label>
+              </div>
+            </details>
+            <p id="tank-error" class="error" role="status"></p>
+            <button class="button secondary" type="submit">Update forecast</button>
+          </form>
+        </article>
+
+        <article class="card results-card">
+          <div class="card-heading"><h3>Will it last?</h3><span id="weather-badge" class="badge">7 days</span></div>
+          <div id="result-empty" class="empty-state"><p>Confirm the bed to see the first day your tank may fall short.</p></div>
+          <div id="result-content" hidden>
+            <div id="result-summary" class="result-summary"></div>
+            <div class="scenario-tabs" role="group" aria-label="Select a scenario">
+              <button type="button" aria-pressed="true" data-scenario="main">Rain + planned refill</button>
+              <button type="button" aria-pressed="false" data-scenario="dry">Dry + missed refill</button>
+            </div>
+            <div id="day-chart" class="day-chart" aria-label="Usable water remaining after each day"></div>
+            <p class="caption">Bars show usable litres left after watering. Shortfalls are marked below the bars.</p>
+            <details class="daily-details"><summary>Daily water breakdown</summary><div class="table-scroll"><table><thead><tr><th>Day</th><th>Rain</th><th>Added</th><th>Needed</th><th>Left</th><th>Short</th></tr></thead><tbody id="days-body"></tbody></table></div></details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="report" class="section-block">
+      <div class="section-heading"><h2>WASA weekly report</h2><p>Preview of irrigation needs reported by participating growers.</p></div>
+      <article class="card report-card">
+        <div class="card-heading"><h3>Seven-day planning view</h3><span class="badge badge-sand">Simulated report</span></div>
+        <p id="report-dates" class="caption"></p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Reporting area</th><th scope="col">Growers</th><th scope="col">Growers short<br><span>Rain / dry</span></th><th scope="col">Top-up needed<br><span>Rain / dry</span></th><th scope="col">First shortfall<br><span>Rain / dry</span></th></tr></thead>
+            <tbody id="report-body"></tbody>
+          </table>
+        </div>
+        <label class="check"><input id="include-report" type="checkbox" disabled>Include my forecast in this preview</label>
+        <p class="caption" id="report-note">Sample growers and illustrative areas. Preview data stays on this device.</p>
+        <button class="button secondary" id="report-download" type="button">Download preview CSV</button>
+      </article>
+    </section>
+    <footer>
+      <details>
+        <summary>How the estimates work</summary>
+        <p>Daily reference evapotranspiration × tomato stage coefficient gives crop demand. The prototype assumes 70% of rain reaching the bed can enter the soil, with up to 15 mm stored. Connected roofs collect 80% of rain after a 0.5 mm first flush on each rainy day. These are simplified assumptions. We credit each day’s rain and refill before watering, cap storage at tank capacity, and protect your reserve. The dry comparison removes rain and planned refills. Hand-watering efficiency is an illustrative assumption.</p>
+        <p><a href="https://www.fao.org/4/x0490e/x0490e0b.htm">FAO crop coefficients</a> · <a href="https://www.fao.org/4/x0490e/x0490e0e.htm">FAO soil-water balance</a> · <a href="https://www.fao.org/4/t7202e/t7202e06.htm">FAO irrigation efficiency</a> · <a href="https://open-meteo.com/en/docs">Weather by Open-Meteo</a> · <a href="https://www.wasa.gov.tt/">WASA customer services</a></p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

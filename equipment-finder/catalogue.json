@@ -1,0 +1,42 @@
+[
+  {
+    "id": "keyguard-keyboard",
+    "name": "Keyboard with keyguard",
+    "task": "typing",
+    "description": "A guide separates the keys so a child can try pressing one key at a time.",
+    "status": "available",
+    "days_since_check": 10
+  },
+  {
+    "id": "compact-keyboard",
+    "name": "Compact keyboard",
+    "task": "typing",
+    "description": "The keys are closer together for a child who wants to try typing with a shorter reach.",
+    "status": "available",
+    "days_since_check": 0
+  },
+  {
+    "id": "large-print-keyboard",
+    "name": "Large-print keyboard",
+    "task": "seeing",
+    "description": "Extra-large, high-contrast letters make the keys easier to find by sight.",
+    "status": "available",
+    "days_since_check": 0
+  },
+  {
+    "id": "large-trackball",
+    "name": "Large trackball",
+    "task": "pointing",
+    "description": "A large ball moves the pointer while the base stays still.",
+    "status": "available",
+    "days_since_check": 0
+  },
+  {
+    "id": "joystick-mouse",
+    "name": "Joystick mouse",
+    "task": "pointing",
+    "description": "A joystick moves the pointer without sliding a mouse across the desk.",
+    "status": "on_loan",
+    "days_since_check": 0
+  }
+]

@@ -1,0 +1,188 @@
+<section id="assistive-equipment" class="viz-dotted-background" aria-label="Assistive equipment finder demonstration">
+  <style>
+    #assistive-equipment {
+      --surface: light-dark(#fafcff, #18232c);
+      --ink: light-dark(#142b3a, #e7f2fb);
+      --secondary-ink: light-dark(#42596a, #abc3d4);
+      --line: light-dark(#c9d9e5, #4b6479);
+      --action: light-dark(#164f70, #a1dcff);
+      --on-action: light-dark(#fff, #102937);
+      --wash: light-dark(#e9f3fa, #233947);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+      padding: clamp(.5rem, 2vw, 1.25rem);
+    }
+    #assistive-equipment * { box-sizing: border-box; }
+    #assistive-equipment [hidden] { display: none !important; }
+    #assistive-equipment .catalogue {
+      display: grid;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: clamp(1rem, 3vw, 1.5rem);
+    }
+    #assistive-equipment h2, #assistive-equipment h3, #assistive-equipment p { margin: 0; }
+    #assistive-equipment h2 { font-size: 1.35rem; line-height: 1.2; }
+    #assistive-equipment h3 { font-size: 1.05rem; }
+    #assistive-equipment .muted { color: var(--secondary-ink); font-size: .9rem; }
+    #assistive-equipment .search-area, #assistive-equipment .result-info { display: grid; gap: .3rem; }
+    #assistive-equipment .search, #assistive-equipment .result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem;
+    }
+    #assistive-equipment .result { justify-content: space-between; }
+    #assistive-equipment .result-info { flex: 1 1 17rem; min-width: 0; }
+    #assistive-equipment input, #assistive-equipment button {
+      font: inherit;
+      min-height: 2.75rem;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      padding: .45rem .7rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    #assistive-equipment input { flex: 1 1 15rem; min-width: 0; width: 100%; }
+    #assistive-equipment button { color: var(--action); text-align: left; }
+    #assistive-equipment .primary {
+      color: var(--on-action);
+      background: var(--action);
+      border-color: var(--action);
+    }
+    #assistive-equipment ul { display: grid; gap: .7rem; list-style: none; padding: 0; margin: 0; }
+    #assistive-equipment li { border-top: 1px solid var(--line); padding-block-start: .7rem; }
+    #assistive-equipment .trial {
+      display: grid;
+      gap: .4rem;
+      padding: .75rem;
+      border-radius: .6rem;
+      background: var(--wash);
+    }
+  </style>
+
+  <div class="catalogue">
+    <header>
+      <h2>Assistive equipment finder</h2>
+      <p class="muted">Fictional catalogue · School computer access</p>
+    </header>
+    <div class="search-area" role="search" aria-label="Equipment catalogue">
+      <label for="equipment-task">What would your child like to do?</label>
+      <div class="search">
+        <input id="equipment-task" type="search" value="My child wants to type with one hand." maxlength="150">
+        <button type="button" class="primary" data-search>Find equipment</button>
+      </div>
+    </div>
+    <p data-result-count role="status"></p>
+    <ul data-results aria-label="Catalogue matches"></ul>
+    <section class="trial" data-trial aria-labelledby="trial-title" hidden>
+      <h3 id="trial-title">Trial request</h3>
+      <p data-trial-status role="status"></p>
+      <div><button type="button" data-desk-action>Simulate desk response</button></div>
+    </section>
+  </div>
+  <template>
+    <li class="result">
+      <div class="result-info">
+        <h3></h3>
+        <p></p>
+        <p class="muted" data-inventory></p>
+      </div>
+      <button type="button"></button>
+    </li>
+  </template>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById("assistive-equipment");
+    const input = root.querySelector("input");
+    const searchButton = root.querySelector("[data-search]");
+    const count = root.querySelector("[data-result-count]");
+    const results = root.querySelector("[data-results]");
+    const row = root.querySelector("template");
+    const trial = root.querySelector("[data-trial]");
+    const trialStatus = root.querySelector("[data-trial-status]");
+    const deskAction = root.querySelector("[data-desk-action]");
+
+    const catalogue = [
+      {
+        name: "Keyboard with keyguard",
+        match: /\b(?:typ(?:e|es|ing)|keyboard|keys?|one[- ]hand(?:ed)?|writ(?:e|ing))\b/i,
+        description: "A keyguard separates keys for someone who presses nearby keys by accident.",
+        stock: "Availability needs checking",
+        checked: "1 Dec · Demo equipment library",
+      },
+      {
+        name: "Compact keyboard",
+        match: /\b(?:typ(?:e|es|ing)|keyboard|keys?|one[- ]hand(?:ed)?|writ(?:e|ing))\b/i,
+        description: "Keys are closer together for someone who needs a shorter reach.",
+        stock: "Listed for an in-person trial",
+        checked: "8 Dec · Demo equipment library",
+      },
+      {
+        name: "Large trackball",
+        match: /\b(?:mouse|point(?:er|ing)?|cursor|click(?:ing)?|trackball)\b/i,
+        description: "Moves the pointer while the device stays in one place.",
+        stock: "Listed for an in-person trial",
+        checked: "8 Dec · Demo equipment library",
+      },
+    ];
+    const unavailable = new Set();
+    let request = null;
+
+    function search() {
+      const matches = catalogue.filter((item) => item.match.test(input.value));
+      results.replaceChildren();
+      for (const item of matches) {
+        const entry = row.content.firstElementChild.cloneNode(true);
+        entry.querySelector("h3").textContent = item.name;
+        entry.querySelector("p").textContent = item.description;
+        const inventory = entry.querySelector("[data-inventory]");
+        inventory.textContent = unavailable.has(item)
+          ? "On loan · Desk checked 8 Dec"
+          : item.stock + " · Last checked " + item.checked;
+        const action = entry.querySelector("button");
+        const isUnavailable = unavailable.has(item);
+        action.textContent = isUnavailable ? "On loan" : "Ask about a trial";
+        action.disabled = isUnavailable;
+        action.setAttribute("aria-label", action.textContent + " · " + item.name);
+        action.addEventListener("click", () => {
+          request = item;
+          trial.hidden = false;
+          deskAction.hidden = false;
+          trialStatus.textContent = "Waiting for the equipment desk to check " + item.name.toLowerCase() + ".";
+          deskAction.focus();
+        });
+        results.append(entry);
+      }
+      count.textContent = matches.length
+        ? matches.length + (matches.length === 1 ? " catalogue match" : " catalogue matches")
+        : "No match in this catalogue. Try describing a computer task such as typing or using a mouse.";
+    }
+
+    searchButton.addEventListener("click", search);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.isComposing) {
+        event.preventDefault();
+        search();
+      }
+    });
+    deskAction.addEventListener("click", () => {
+      if (request === catalogue[0]) {
+        unavailable.add(request);
+        trialStatus.textContent = "The keyguard is on loan. Search for typing to ask about a compact keyboard trial.";
+      } else {
+        trialStatus.textContent = "Desk confirmed a trial for the " + request.name.toLowerCase() +
+          " on Thursday at 2 p.m. at the demo equipment library.";
+      }
+      deskAction.hidden = true;
+      search();
+      const nextAction = results.querySelector("button:not(:disabled)");
+      (nextAction || input).focus();
+    });
+    search();
+  })();
+</script>
