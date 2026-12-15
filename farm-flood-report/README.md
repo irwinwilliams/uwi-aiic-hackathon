@@ -4,7 +4,7 @@ A browser-based Grow TT prototype for preparing a County Caroni crop-loss packet
 
 ## Run locally
 
-From this directory, run `python3 -m http.server 8641 --bind 127.0.0.1 --directory dist` and open `http://127.0.0.1:8641/`. Use HTTPS or localhost for permission-based media capture and location.
+From this directory in the GitHub clone, run `python3 -m http.server 8641 --bind 127.0.0.1 --directory public` and open `http://127.0.0.1:8641/`. Use HTTPS or localhost for permission-based media capture and location.
 
 Choose **Try the Caroni example** to load the synthetic bodi and ochro case. Play the sample voice note or video, edit crop rows or use the missing-field prompts, and open **Print preview** to print or save a PDF. **Start a new report** opens a blank draft. The app can record media or open a compatible local file, use phone coordinates with confirmation, and include selected photos or video frames in the packet.
 
